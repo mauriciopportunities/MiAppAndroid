@@ -1,0 +1,101 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Default screen margins, per the Android Design guidelines. -->
+    <dimen name="activity_horizontal_margin">16dp</dimen>
+    <dimen name="activity_vertical_margin">16dp</dimen>
+    <dimen name="nav_header_vertical_spacing">8dp</dimen>
+    <dimen name="nav_header_height">176dp</dimen>
+    <dimen name="fab_margin">16dp</dimen>
+
+    <!-- ===== SISTEMA DE TIPOGRAFÍA ===== -->
+    <dimen name="text_size_display_large">48sp</dimen>
+    <dimen name="text_size_display_medium">36sp</dimen>
+    <dimen name="text_size_display_small">32sp</dimen>
+
+    <dimen name="text_size_headline_large">28sp</dimen>
+    <dimen name="text_size_headline_medium">24sp</dimen>
+    <dimen name="text_size_headline_small">20sp</dimen>
+
+    <dimen name="text_size_title_large">18sp</dimen>
+    <dimen name="text_size_title_medium">16sp</dimen>
+    <dimen name="text_size_title_small">14sp</dimen>
+
+    <dimen name="text_size_body_large">16sp</dimen>
+    <dimen name="text_size_body_medium">14sp</dimen>
+    <dimen name="text_size_body_small">12sp</dimen>
+
+    <dimen name="text_size_label_large">14sp</dimen>
+    <dimen name="text_size_label_medium">12sp</dimen>
+    <dimen name="text_size_label_small">10sp</dimen>
+
+    <!-- ===== SISTEMA DE ESPACIADO ===== -->
+    <!-- Padding -->
+    <dimen name="padding_extra_large">32dp</dimen>
+    <dimen name="padding_large">24dp</dimen>
+    <dimen name="padding_medium">16dp</dimen>
+    <dimen name="padding_small">12dp</dimen>
+    <dimen name="padding_extra_small">8dp</dimen>
+    <dimen name="padding_micro">4dp</dimen>
+
+    <!-- Margin -->
+    <dimen name="margin_extra_large">32dp</dimen>
+    <dimen name="margin_large">24dp</dimen>
+    <dimen name="margin_medium">16dp</dimen>
+    <dimen name="margin_small">12dp</dimen>
+    <dimen name="margin_extra_small">8dp</dimen>
+    <dimen name="margin_micro">4dp</dimen>
+
+    <!-- Spacing (para layouts internos) -->
+    <dimen name="spacing_extra_large">32dp</dimen>
+    <dimen name="spacing_large">24dp</dimen>
+    <dimen name="spacing_medium">16dp</dimen>
+    <dimen name="spacing_small">12dp</dimen>
+    <dimen name="spacing_extra_small">8dp</dimen>
+    <dimen name="spacing_micro">4dp</dimen>
+
+    <!-- ===== TAMAÑOS DE ELEMENTOS ===== -->
+    <!-- Iconos -->
+    <dimen name="icon_size_extra_large">96dp</dimen>
+    <dimen name="icon_size_large">64dp</dimen>
+    <dimen name="icon_size_medium">48dp</dimen>
+    <dimen name="icon_size_small">32dp</dimen>
+    <dimen name="icon_size_extra_small">24dp</dimen>
+    <dimen name="icon_size_micro">16dp</dimen>
+
+    <!-- Botones -->
+    <dimen name="button_height_large">56dp</dimen>
+    <dimen name="button_height_medium">48dp</dimen>
+    <dimen name="button_height_small">40dp</dimen>
+
+    <!-- Cards -->
+    <dimen name="card_height_large">180dp</dimen>
+    <dimen name="card_height_medium">120dp</dimen>
+    <dimen name="card_height_small">80dp</dimen>
+
+    <!-- ===== RADIOS DE ESQUINA ===== -->
+    <dimen name="corner_radius_extra_large">28dp</dimen>
+    <dimen name="corner_radius_large">16dp</dimen>
+    <dimen name="corner_radius_medium">12dp</dimen>
+    <dimen name="corner_radius_small">8dp</dimen>
+    <dimen name="corner_radius_extra_small">4dp</dimen>
+    <dimen name="corner_radius_full">50%</dimen>
+
+    <!-- ===== ELEVACIONES ===== -->
+    <dimen name="elevation_large">8dp</dimen>
+    <dimen name="elevation_medium">4dp</dimen>
+    <dimen name="elevation_small">2dp</dimen>
+    <dimen name="elevation_xsmall">1dp</dimen>
+    <dimen name="elevation_none">0dp</dimen>
+
+    <!-- ===== ESPECÍFICOS DE COMPONENTES ===== -->
+    <dimen name="app_bar_height">64dp</dimen>
+    <dimen name="bottom_nav_height">56dp</dimen>
+    <dimen name="fab_size">56dp</dimen>
+    <dimen name="divider_height">1dp</dimen>
+    <dimen name="border_width">1dp</dimen>
+    <dimen name="avatar_size_large">120dp</dimen>
+    <dimen name="avatar_size_medium">80dp</dimen>
+    <dimen name="avatar_size_small">60dp</dimen>
+    <dimen name="chip_height">32dp</dimen>
+    <dimen name="search_bar_height">56dp</dimen>
+</resources>

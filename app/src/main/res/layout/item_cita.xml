@@ -1,0 +1,198 @@
+<?xml version="1.0" encoding="utf-8"?>
+<com.google.android.material.card.MaterialCardView
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_margin="@dimen/margin_extra_small"
+    app:cardCornerRadius="@dimen/corner_radius_medium"
+    app:cardElevation="@dimen/elevation_xsmall"
+    app:cardBackgroundColor="?attr/colorSurface"
+    android:clickable="true"
+    android:focusable="true"
+    android:foreground="?attr/selectableItemBackground">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="@dimen/padding_medium">
+
+        <!-- Header con estado y sincronización -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:gravity="center_vertical"
+            android:layout_marginBottom="@dimen/spacing_small">
+
+            <!-- CAMBIÉ chip_estado POR text_estado -->
+            <com.google.android.material.chip.Chip
+                android:id="@+id/text_estado"
+                android:layout_width="wrap_content"
+                android:layout_height="@dimen/chip_height"
+                android:text="@string/status_pending"
+                app:chipBackgroundColor="@color/status_pending"
+                app:chipCornerRadius="@dimen/corner_radius_extra_small"
+                app:chipStrokeColor="?attr/colorOutline"
+                app:chipStrokeWidth="1dp" />
+
+            <View
+                android:layout_width="0dp"
+                android:layout_height="0dp"
+                android:layout_weight="1" />
+
+            <com.google.android.material.chip.Chip
+                android:id="@+id/chip_sync"
+                android:layout_width="wrap_content"
+                android:layout_height="@dimen/chip_height"
+                android:text="@string/sync_success"
+                app:chipBackgroundColor="@color/sync_success_light"
+                app:chipCornerRadius="@dimen/corner_radius_extra_small"
+                app:chipIcon="@drawable/ic_check"
+                app:chipIconTint="?attr/colorOnSurface"
+                android:visibility="gone" />
+
+        </LinearLayout>
+
+        <!-- Información principal -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:gravity="center_vertical"
+            android:layout_marginBottom="@dimen/spacing_small">
+
+            <ImageView
+                android:layout_width="@dimen/icon_size_small"
+                android:layout_height="@dimen/icon_size_small"
+                android:src="@drawable/ic_medico_default"
+                android:tint="?attr/colorPrimary"
+                android:layout_marginEnd="@dimen/spacing_small"
+                android:contentDescription="@string/medical_services" />
+
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:orientation="vertical">
+
+                <TextView
+                    android:id="@+id/text_doctor"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="Dr. Juan Pérez"
+                    android:textAppearance="@style/TextAppearance.MediControlPro.TitleMedium"
+                    android:textColor="?attr/colorOnSurface"
+                    android:maxLines="1"
+                    android:ellipsize="end" />
+
+                <TextView
+                    android:id="@+id/text_especialidad"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="Cardiología"
+                    android:textAppearance="@style/TextAppearance.MediControlPro.BodySmall"
+                    android:textColor="?attr/colorOnSurfaceVariant"
+                    android:maxLines="1"
+                    android:ellipsize="end" />
+
+            </LinearLayout>
+
+        </LinearLayout>
+
+        <!-- Fecha y hora -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:gravity="center_vertical"
+            android:layout_marginBottom="@dimen/spacing_small">
+
+            <ImageView
+                android:layout_width="@dimen/icon_size_extra_small"
+                android:layout_height="@dimen/icon_size_extra_small"
+                android:src="@drawable/ic_calendar"
+                android:tint="?attr/colorOnSurfaceVariant"
+                android:layout_marginEnd="@dimen/spacing_extra_small"
+                android:contentDescription="@string/appointments" />
+
+            <TextView
+                android:id="@+id/text_fecha_hora"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:text="2025-08-31 - 03:16"
+                android:textAppearance="@style/TextAppearance.MediControlPro.BodySmall"
+                android:textColor="?attr/colorOnSurfaceVariant" />
+
+        </LinearLayout>
+
+        <!-- Motivo -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:gravity="center_vertical"
+            android:layout_marginBottom="@dimen/spacing_medium">
+
+            <ImageView
+                android:layout_width="@dimen/icon_size_extra_small"
+                android:layout_height="@dimen/icon_size_extra_small"
+                android:src="@drawable/ic_medical_file"
+                android:tint="?attr/colorOnSurfaceVariant"
+                android:layout_marginEnd="@dimen/spacing_extra_small"
+                android:contentDescription="@string/medical_records" />
+
+            <TextView
+                android:id="@+id/text_motivo"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:text="Consulta de rutina"
+                android:textAppearance="@style/TextAppearance.MediControlPro.BodySmall"
+                android:textColor="?attr/colorOnSurfaceVariant"
+                android:maxLines="2"
+                android:ellipsize="end" />
+
+        </LinearLayout>
+
+        <!-- Divider -->
+        <View
+            android:layout_width="match_parent"
+            android:layout_height="@dimen/divider_height"
+            android:background="?attr/colorOutline"
+            android:layout_marginBottom="@dimen/spacing_small" />
+
+        <!-- Acciones -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:gravity="center_vertical">
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btn_edit"
+                android:layout_width="0dp"
+                android:layout_height="@dimen/button_height_small"
+                android:layout_weight="1"
+                android:text="Editar"
+                style="@style/Widget.Material3.Button.TextButton"
+                app:icon="@drawable/ic_edit"
+                app:iconGravity="textStart" />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btn_delete"
+                android:layout_width="0dp"
+                android:layout_height="@dimen/button_height_small"
+                android:layout_weight="1"
+                android:text="Eliminar"
+                style="@style/Widget.Material3.Button.TextButton"
+                app:icon="@drawable/ic_delete"
+                app:iconGravity="textStart" />
+
+        </LinearLayout>
+
+    </LinearLayout>
+</com.google.android.material.card.MaterialCardView>

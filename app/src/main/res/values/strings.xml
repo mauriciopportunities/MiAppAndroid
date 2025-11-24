@@ -1,0 +1,119 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">MediControlPro</string>
+    <string name="menu_home">Inicio</string>
+    <string name="menu_citas">Citas Médicas</string>
+    <string name="menu_expediente">Expediente Médico</string>
+    <string name="menu_doctores">Doctores</string>
+    <string name="menu_perfil">Mi Perfil</string>
+    <string name="action_settings">Configuración</string>
+
+    <!-- Textos para la aplicación -->
+    <string name="titulo_bienvenida">Bienvenido a MediControlPro</string>
+    <string name="subtitulo_bienvenida">Sistema de Gestión Médica Integral</string>
+    <string name="texto_citas">Gestión de Citas Médicas</string>
+    <string name="texto_expediente">Expediente Médico Digital</string>
+    <string name="texto_doctores">Directorio de Doctores</string>
+    <string name="texto_perfil">Información de Perfil</string>
+    <string name="notification_channel_name">Recordatorios de Citas</string>
+    <string name="notification_channel_description">Notificaciones para recordatorios de citas médicas</string>
+
+    <!-- Auth Strings -->
+    <string name="title_activity_login">Iniciar Sesión</string>
+    <string name="title_activity_register">Registro</string>
+    <string name="hint_username">Nombre de usuario</string>
+    <string name="hint_password">Contraseña</string>
+    <string name="hint_first_name">Nombre</string>
+    <string name="hint_last_name">Apellido</string>
+    <string name="hint_ssn">SSN</string>
+    <string name="hint_email">Email</string>
+    <string name="hint_phone">Teléfono</string>
+    <string name="btn_login">Iniciar Sesión</string>
+    <string name="btn_register">Registrarse</string>
+    <string name="text_no_account">¿No tienes cuenta?</string>
+    <string name="text_register">Regístrate</string>
+    <string name="text_have_account">¿Ya tienes cuenta?</string>
+    <string name="text_login">Iniciar Sesión</string>
+    <string name="check_remember">Recordarme</string>
+    <string name="footer_copyright">© 2024 MediControlPro</string>
+
+    <!-- Mensajes de error -->
+    <string name="error_username_required">Ingrese su nombre de usuario</string>
+    <string name="error_password_required">Ingrese su contraseña</string>
+    <string name="error_password_length">La contraseña debe tener al menos 6 caracteres</string>
+    <string name="error_first_name_required">Ingrese su nombre</string>
+    <string name="error_last_name_required">Ingrese su apellido</string>
+    <string name="error_ssn_required">Ingrese su SSN</string>
+    <string name="error_ssn_length">El SSN debe tener 9 dígitos</string>
+    <string name="error_email_required">Ingrese su email</string>
+    <string name="error_email_invalid">Ingrese un email válido</string>
+    <string name="error_phone_required">Ingrese su número de teléfono</string>
+
+    <!-- Mensajes de éxito/error -->
+    <string name="login_success">Inicio de sesión exitoso</string>
+    <string name="login_failed">Usuario o contraseña incorrectos</string>
+    <string name="register_success">Registro exitoso</string>
+    <string name="register_failed">El usuario ya existe</string>
+
+    <!-- 🆕 NUEVOS STRINGS PARA HOME FRAGMENT MEJORADO -->
+    <string name="medical_services">Servicios Médicos</string>
+    <string name="appointments">Citas Médicas</string>
+    <string name="medical_records">Expedientes Médicos</string>
+    <string name="doctors_directory">Directorio de Doctores</string>
+    <string name="arrow_forward">Flecha hacia adelante</string>
+    <string name="explore_features">Explorar Funcionalidades</string>
+    <string name="welcome_subtitle">Gestión Médica Inteligente</string>
+    <string name="main_features">Características Principales</string>
+    <string name="feature_appointments_title">Gestión de Citas Médicas</string>
+    <string name="feature_appointments_desc">Agenda y gestiona tus citas de forma fácil y rápida</string>
+    <string name="feature_records_title">Expediente Médico Digital</string>
+    <string name="feature_records_desc">Accede a tu historial médico completo en cualquier momento</string>
+    <string name="feature_doctors_title">Directorio de Doctores</string>
+    <string name="feature_doctors_desc">Encuentra y contacta a los mejores especialistas</string>
+    <string name="menu_hint">💡 Usa el menú lateral para acceder a todas las funcionalidades</string>
+    <string name="health_in_good_hands">Tu Salud en Buenas Manos</string>
+
+    <!-- 🆕 STRINGS ADICIONALES PARA CONSISTENCIA -->
+    <string name="start_now">Comenzar Ahora</string>
+    <string name="view_details">Ver Detalles</string>
+    <string name="learn_more">Saber Más</string>
+    <string name="get_started">Empezar</string>
+
+    <!-- 🆕 STRINGS PARA MEJORAR UX -->
+    <string name="search_hint">Buscar doctor, especialidad o motivo…</string>
+    <string name="filter_by_status">Filtrar por estado</string>
+    <string name="filter_by_date">Filtrar por fecha</string>
+    <string name="new_appointment">Nueva Cita</string>
+    <string name="no_appointments">No tienes citas programadas</string>
+    <string name="sync_pending">⏳ Sincronización pendiente</string>
+    <string name="sync_success">✅ Sincronizado</string>
+    <string name="sync_button">🔄 Sincronizar</string>
+    <string name="all_synced">Todos los datos están sincronizados</string>
+
+    <!-- Estados de citas -->
+    <string name="status_pending">Pendiente</string>
+    <string name="status_confirmed">Confirmada</string>
+    <string name="status_completed">Completada</string>
+    <string name="status_cancelled">Cancelada</string>
+
+    <!-- Textos de accesibilidad -->
+    <string name="edit_item">Editar elemento</string>
+    <string name="delete_item">Eliminar elemento</string>
+    <string name="favorite_item">Marcar como favorito</string>
+    <string name="call_doctor">Llamar al doctor</string>
+    <string name="change_photo">Cambiar foto de perfil</string>
+
+    <!-- Textos para estadísticas -->
+    <string name="today_appointments">Citas Hoy</string>
+    <string name="doctors_count">Doctores</string>
+    <string name="quick_access">Accesos Rápidos</string>
+    <string name="daily_summary">Resumen del Día</string>
+
+    <!-- Textos para empty states -->
+    <string name="empty_appointments_title">No hay citas programadas</string>
+    <string name="empty_appointments_desc">Cuando agregues citas, aparecerán aquí</string>
+    <string name="empty_doctors_title">No hay doctores registrados</string>
+    <string name="empty_doctors_desc">Agrega tus doctores para tenerlos a mano</string>
+    <string name="empty_records_title">No hay expedientes médicos</string>
+    <string name="empty_records_desc">Los expedientes se generan automáticamente al completar citas</string>
+</resources>
