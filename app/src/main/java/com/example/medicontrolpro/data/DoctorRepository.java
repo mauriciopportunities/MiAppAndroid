@@ -58,7 +58,7 @@ public class DoctorRepository {
                 sincronizarConFirebase(doctor);
 
             } catch (Exception e) {
-                Log.e(TAG, "❌ Error insertando doctor: " + e.getMessage());
+                Log.e(TAG, "❌ Error insertando doctor: " + e.getMessage(), e);
             }
         });
     }
@@ -78,7 +78,7 @@ public class DoctorRepository {
                 sincronizarConFirebase(doctor);
 
             } catch (Exception e) {
-                Log.e(TAG, "❌ Error actualizando doctor: " + e.getMessage());
+                Log.e(TAG, "❌ Error actualizando doctor: " + e.getMessage(), e);
             }
         });
     }
@@ -86,21 +86,21 @@ public class DoctorRepository {
     public void updateFavorito(int id, boolean esFavorito) {
         executorService.execute(() -> {
             try {
-                // ✅ CORREGIDO: Usar el método síncrono getDoctorByIdSync
+                // ✅ MEJORADO: Usar método directo sin necesidad de obtener el objeto completo
+                long timestamp = System.currentTimeMillis();
+                doctorDao.updateFavoritoDirecto(id, esFavorito, timestamp);
+                Log.d(TAG, "✅ Favorito actualizado directamente: " + id + " -> " + esFavorito);
+
+                // Si necesitas sincronizar, obtén el doctor después de actualizar
                 DoctorEntity doctor = doctorDao.getDoctorByIdSync(id);
                 if (doctor != null) {
-                    doctor.setEsFavorito(esFavorito);
-                    // ✅ CORREGIDO: Usar Long en lugar de Date
-                    doctor.ultimaActualizacion = System.currentTimeMillis();
-                    doctor.pendienteSincronizar = true;
-                    doctorDao.update(doctor);
                     sincronizarConFirebase(doctor);
-                    Log.d(TAG, "✅ Favorito actualizado: " + id + " -> " + esFavorito);
                 } else {
-                    Log.w(TAG, "⚠️ Doctor no encontrado para actualizar favorito: " + id);
+                    Log.w(TAG, "⚠️ Doctor no encontrado para sincronizar favorito: " + id);
                 }
+
             } catch (Exception e) {
-                Log.e(TAG, "❌ Error actualizando favorito: " + e.getMessage());
+                Log.e(TAG, "❌ Error actualizando favorito: " + e.getMessage(), e);
             }
         });
     }
@@ -119,7 +119,7 @@ public class DoctorRepository {
             doctorMap.put("fotoPath", doctor.fotoPath);
             doctorMap.put("esFavorito", doctor.esFavorito);
             doctorMap.put("calificacion", doctor.calificacion);
-            doctorMap.put("notasPaciente", doctor.notasPaciente);
+            doctorMap.put("notas", doctor.notas); // ✅ CORREGIDO: notasPaciente → notas
             doctorMap.put("fechaCreacion", doctor.fechaCreacion);
             doctorMap.put("sincronizado", true);
             doctorMap.put("ultimaActualizacion", System.currentTimeMillis()); // ✅ CORREGIDO
@@ -175,7 +175,7 @@ public class DoctorRepository {
                     db.collection("doctores").document(String.valueOf(doctor.id)).delete();
                 }
             } catch (Exception e) {
-                Log.e(TAG, "❌ Error eliminando doctor: " + e.getMessage());
+                Log.e(TAG, "❌ Error eliminando doctor: " + e.getMessage(), e);
             }
         });
     }
@@ -208,7 +208,7 @@ public class DoctorRepository {
                                 doctor.esFavorito = Boolean.TRUE.equals(document.getBoolean("esFavorito"));
                                 doctor.calificacion = document.getDouble("calificacion") != null ?
                                         document.getDouble("calificacion").floatValue() : 0.0f;
-                                doctor.notasPaciente = document.getString("notasPaciente");
+                                doctor.notas = document.getString("notas"); // ✅ CORREGIDO: notasPaciente → notas
                                 doctor.fechaCreacion = document.getLong("fechaCreacion");
                                 doctor.sincronizado = true;
                                 doctor.pendienteSincronizar = false;

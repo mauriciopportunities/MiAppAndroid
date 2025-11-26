@@ -24,7 +24,7 @@ public interface DoctorDao {
     @Query("SELECT * FROM doctores WHERE id = :id")
     LiveData<DoctorEntity> getDoctorById(int id);
 
-    // ✅ NUEVO: Método síncrono para obtener doctor por ID
+    // ✅ MEJORADO: Método síncrono que puede retornar null
     @Query("SELECT * FROM doctores WHERE id = :id")
     DoctorEntity getDoctorByIdSync(int id);
 
@@ -37,14 +37,13 @@ public interface DoctorDao {
     @Query("SELECT * FROM doctores WHERE pendienteSincronizar = 1")
     LiveData<List<DoctorEntity>> getDoctoresPendientesSincronizacion();
 
-    // ✅ NUEVO: Método síncrono para obtener lista de doctores pendientes
     @Query("SELECT * FROM doctores WHERE pendienteSincronizar = 1")
     List<DoctorEntity> getListaDoctoresPendientesSincronizacion();
 
-    @Query("UPDATE doctores SET esFavorito = :esFavorito WHERE id = :id")
-    void updateFavorito(int id, boolean esFavorito);
+    // ✅ NUEVO: Método directo para actualizar favorito
+    @Query("UPDATE doctores SET esFavorito = :esFavorito, pendienteSincronizar = 1, ultimaActualizacion = :timestamp WHERE id = :id")
+    void updateFavoritoDirecto(int id, boolean esFavorito, long timestamp);
 
-    // ✅ ACTUALIZADO: Incluir timestamp para sincronización
     @Query("UPDATE doctores SET sincronizado = :sincronizado, pendienteSincronizar = :pendienteSincronizar, ultimaActualizacion = :ultimaActualizacion WHERE id = :id")
     void actualizarEstadoSincronizacion(int id, boolean sincronizado, boolean pendienteSincronizar, Long ultimaActualizacion);
 

@@ -14,10 +14,9 @@ import androidx.room.RoomDatabase;
                 PacienteEntity.class,
                 UsuarioEntity.class
         },
-        version = 13, // ✅ INCREMENTA A 12 (nuevos cambios)
+        version = 21, // ✅ MANTÉN TU VERSIÓN ORIGINAL
         exportSchema = false
 )
-// ❌ ELIMINADO: @TypeConverters({Converters.class}) - No needed since we're using Long directly
 public abstract class AppDatabase extends RoomDatabase {
 
     public abstract CitaDao citaDao();
@@ -34,14 +33,11 @@ public abstract class AppDatabase extends RoomDatabase {
                 if (INSTANCE == null) {
                     INSTANCE = Room.databaseBuilder(context.getApplicationContext(),
                                     AppDatabase.class, "medicontrol_database")
-                            .fallbackToDestructiveMigration() // ✅ IMPORTANTE: Elimina y recrea la BD en cambios
+                            .fallbackToDestructiveMigration() // ✅ Esto es importante
                             .build();
                 }
             }
         }
         return INSTANCE;
     }
-
-    public static final java.util.concurrent.ExecutorService databaseWriteExecutor =
-            java.util.concurrent.Executors.newFixedThreadPool(4);
 }

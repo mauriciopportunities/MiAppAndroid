@@ -1,50 +1,55 @@
 package com.example.medicontrolpro.ui.doctores;
 
-import de.hdodenhof.circleimageview.CircleImageView;
 import android.content.Context;
-import android.content.Intent;
 import android.net.Uri;
-import android.util.Log;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
-import android.widget.Button;
 import android.widget.ImageButton;
 import android.widget.TextView;
-import android.widget.Toast;
 
 import androidx.annotation.NonNull;
 import androidx.recyclerview.widget.RecyclerView;
 
 import com.bumptech.glide.Glide;
+import com.bumptech.glide.load.resource.bitmap.CircleCrop;
 import com.example.medicontrolpro.R;
 import com.example.medicontrolpro.data.DoctorEntity;
+import com.google.android.material.button.MaterialButton;
+import com.google.android.material.chip.Chip;
 
 import java.io.File;
 import java.util.List;
 
+import de.hdodenhof.circleimageview.CircleImageView;
+
 public class DoctoresAdapter extends RecyclerView.Adapter<DoctoresAdapter.DoctorViewHolder> {
 
-    private List<DoctorEntity> doctores; // ✅ CAMBIADO: Usar DoctorEntity directamente
+    private List<DoctorEntity> doctores;
     private OnItemClickListener itemClickListener;
     private Context context;
-
-    private static final String TAG = "DoctoresAdapter";
 
     public interface OnItemClickListener {
         void onItemClick(int position);
         void onEditClick(int position);
         void onDeleteClick(int position);
-        void onFavoritoClick(int position, boolean esFavorito);
+        void onFavoritoClick(int position);
+        void onLlamarClick(int position);
+        void onFotoClick(int position);
     }
 
-    public DoctoresAdapter(List<DoctorEntity> doctores, Context context) { // ✅ CAMBIADO: Usar DoctorEntity
+    public DoctoresAdapter(List<DoctorEntity> doctores, Context context) {
         this.doctores = doctores;
         this.context = context;
     }
 
     public void setOnItemClickListener(OnItemClickListener listener) {
         this.itemClickListener = listener;
+    }
+
+    public void setDoctores(List<DoctorEntity> doctores) {
+        this.doctores = doctores;
+        notifyDataSetChanged();
     }
 
     @NonNull
@@ -57,8 +62,8 @@ public class DoctoresAdapter extends RecyclerView.Adapter<DoctoresAdapter.Doctor
 
     @Override
     public void onBindViewHolder(@NonNull DoctorViewHolder holder, int position) {
-        DoctorEntity doctor = doctores.get(position); // ✅ CAMBIADO: Usar DoctorEntity
-        holder.bind(doctor, itemClickListener, context);
+        DoctorEntity doctor = doctores.get(position);
+        holder.bind(doctor, itemClickListener);
     }
 
     @Override
@@ -66,145 +71,157 @@ public class DoctoresAdapter extends RecyclerView.Adapter<DoctoresAdapter.Doctor
         return doctores != null ? doctores.size() : 0;
     }
 
-    public void setDoctores(List<DoctorEntity> doctores) { // ✅ CAMBIADO: Usar DoctorEntity
-        this.doctores = doctores;
-        notifyDataSetChanged();
-        Log.d(TAG, "✅ Doctores actualizados en adapter: " + doctores.size());
-    }
-
-    public DoctorEntity getDoctorAtPosition(int position) { // ✅ CAMBIADO: Usar DoctorEntity
-        if (position >= 0 && position < doctores.size()) {
-            return doctores.get(position);
-        }
-        return null;
-    }
-
     static class DoctorViewHolder extends RecyclerView.ViewHolder {
         private TextView textNombre, textEspecialidad, textTelefono, textHorarios;
-        private TextView textEstadoSincronizacion; // ✅ NUEVO: Estado de sincronización
-        private ImageButton btnFavorito, btnLlamar;
-        private Button btnEditar, btnEliminar;
         private CircleImageView fotoDoctor;
+        private MaterialButton btnEditar, btnEliminar;
+        private ImageButton btnFavorito, btnLlamar;
+        private Chip chipSync;
+        private Context context;
 
         public DoctorViewHolder(@NonNull View itemView) {
             super(itemView);
+            context = itemView.getContext();
+
             textNombre = itemView.findViewById(R.id.text_nombre);
             textEspecialidad = itemView.findViewById(R.id.text_especialidad);
             textTelefono = itemView.findViewById(R.id.text_telefono);
             textHorarios = itemView.findViewById(R.id.text_horarios);
-            textEstadoSincronizacion = itemView.findViewById(R.id.text_estado_sincronizacion); // ✅ NUEVO
-            btnFavorito = itemView.findViewById(R.id.btn_favorito);
-            btnLlamar = itemView.findViewById(R.id.btn_llamar);
+
             btnEditar = itemView.findViewById(R.id.btn_editar);
             btnEliminar = itemView.findViewById(R.id.btn_eliminar);
+            btnFavorito = itemView.findViewById(R.id.btn_favorito);
+            btnLlamar = itemView.findViewById(R.id.btn_llamar);
+            chipSync = itemView.findViewById(R.id.chip_sync);
             fotoDoctor = itemView.findViewById(R.id.foto_doctor);
         }
 
-        public void bind(DoctorEntity doctor, OnItemClickListener listener, Context context) { // ✅ CAMBIADO: Usar DoctorEntity
-            textNombre.setText(doctor.nombre);
-            textEspecialidad.setText(doctor.especialidad);
-            textTelefono.setText(doctor.telefono.isEmpty() ? "Sin teléfono" : doctor.telefono);
-            textHorarios.setText(doctor.horarios.isEmpty() ? "Horario no especificado" : doctor.horarios);
+        public void bind(DoctorEntity doctor, OnItemClickListener listener) {
+            // Configurar textos
+            textNombre.setText(doctor.nombre != null ? doctor.nombre : "No especificado");
+            textEspecialidad.setText(doctor.especialidad != null ? doctor.especialidad : "No especificada");
+            textTelefono.setText(doctor.telefono != null ? doctor.telefono : "No especificado");
 
-            // ✅ NUEVO: Configurar estado de sincronización
-            configurarEstadoSincronizacion(doctor);
+            if (textHorarios != null) {
+                textHorarios.setText(doctor.horarios != null ? doctor.horarios : "Horarios no especificados");
+            }
 
-            // Ícono de favorito
-            btnFavorito.setImageResource(doctor.esFavorito ?
-                    R.drawable.ic_favorite_filled : R.drawable.ic_favorite_border);
+            // ✅ CONFIGURAR FOTO DEL DOCTOR
+            configurarFotoDoctor(doctor);
 
-            // ✅✅✅ CARGAR FOTO DEL DOCTOR CORRECTAMENTE
-            cargarFotoDoctor(doctor);
+            // Configurar estado del botón favorito
+            if (btnFavorito != null) {
+                if (doctor.esFavorito) {
+                    btnFavorito.setImageResource(R.drawable.ic_favorite_filled);
+                    btnFavorito.setContentDescription("Quitar de favoritos");
+                } else {
+                    btnFavorito.setImageResource(R.drawable.ic_favorite_border);
+                    btnFavorito.setContentDescription("Agregar a favoritos");
+                }
+            }
 
-            // Eventos
+            // Configurar sincronización
+            if (chipSync != null) {
+                if (doctor.isSincronizado()) {
+                    chipSync.setVisibility(View.VISIBLE);
+                    chipSync.setText("Sync");
+                } else {
+                    chipSync.setVisibility(View.GONE);
+                }
+            }
+
+            // Listeners
             itemView.setOnClickListener(v -> {
                 if (listener != null && getAdapterPosition() != RecyclerView.NO_POSITION) {
                     listener.onItemClick(getAdapterPosition());
                 }
             });
 
-            btnFavorito.setOnClickListener(v -> {
-                if (listener != null && getAdapterPosition() != RecyclerView.NO_POSITION) {
-                    boolean nuevoEstado = !doctor.esFavorito;
-                    listener.onFavoritoClick(getAdapterPosition(), nuevoEstado);
-
-                    // Actualizar inmediatamente la UI
-                    if (nuevoEstado) {
-                        btnFavorito.setImageResource(R.drawable.ic_favorite_filled);
-                    } else {
-                        btnFavorito.setImageResource(R.drawable.ic_favorite_border);
+            if (btnEditar != null) {
+                btnEditar.setOnClickListener(v -> {
+                    if (listener != null && getAdapterPosition() != RecyclerView.NO_POSITION) {
+                        listener.onEditClick(getAdapterPosition());
                     }
-                }
-            });
+                });
+            }
 
-            btnLlamar.setOnClickListener(v -> {
-                if (doctor.telefono != null && !doctor.telefono.isEmpty()) {
-                    Intent intent = new Intent(Intent.ACTION_DIAL);
-                    intent.setData(Uri.parse("tel:" + doctor.telefono));
-                    context.startActivity(intent);
-                } else {
-                    Toast.makeText(context, "No hay número de teléfono disponible", Toast.LENGTH_SHORT).show();
-                }
-            });
+            if (btnEliminar != null) {
+                btnEliminar.setOnClickListener(v -> {
+                    if (listener != null && getAdapterPosition() != RecyclerView.NO_POSITION) {
+                        listener.onDeleteClick(getAdapterPosition());
+                    }
+                });
+            }
 
-            btnEditar.setOnClickListener(v -> {
-                if (listener != null && getAdapterPosition() != RecyclerView.NO_POSITION) {
-                    listener.onEditClick(getAdapterPosition());
-                }
-            });
+            if (btnFavorito != null) {
+                btnFavorito.setOnClickListener(v -> {
+                    if (listener != null && getAdapterPosition() != RecyclerView.NO_POSITION) {
+                        listener.onFavoritoClick(getAdapterPosition());
+                    }
+                });
+            }
 
-            btnEliminar.setOnClickListener(v -> {
-                if (listener != null && getAdapterPosition() != RecyclerView.NO_POSITION) {
-                    listener.onDeleteClick(getAdapterPosition());
-                }
-            });
-        }
+            if (btnLlamar != null) {
+                btnLlamar.setOnClickListener(v -> {
+                    if (listener != null && getAdapterPosition() != RecyclerView.NO_POSITION) {
+                        listener.onLlamarClick(getAdapterPosition());
+                    }
+                });
+            }
 
-        // ✅ NUEVO: Método para configurar estado de sincronización
-        private void configurarEstadoSincronizacion(DoctorEntity doctor) {
-            if (!doctor.isSincronizado() && doctor.isPendienteSincronizar()) {
-                textEstadoSincronizacion.setVisibility(View.VISIBLE);
-                textEstadoSincronizacion.setText("⏳");
-                // Opcional: Aplicar un efecto visual sutil cuando está pendiente
-                itemView.setAlpha(0.9f);
-            } else {
-                textEstadoSincronizacion.setVisibility(View.GONE);
-                itemView.setAlpha(1.0f);
+            // ✅ LISTENER PARA CLICK EN LA FOTO
+            if (fotoDoctor != null) {
+                fotoDoctor.setOnClickListener(v -> {
+                    if (listener != null && getAdapterPosition() != RecyclerView.NO_POSITION) {
+                        listener.onFotoClick(getAdapterPosition());
+                    }
+                });
             }
         }
 
-        // ✅✅✅ MÉTODO MEJORADO PARA CARGAR FOTOS
-        private void cargarFotoDoctor(DoctorEntity doctor) {
-            try {
-                String fotoPath = doctor.fotoPath;
-
-                Log.d(TAG, "🖼️ Intentando cargar foto para doctor: " + doctor.nombre);
-                Log.d(TAG, "   - Foto path: " + fotoPath);
-
-                if (fotoPath != null && !fotoPath.isEmpty()) {
-                    File imgFile = new File(fotoPath);
-                    if (imgFile.exists()) {
-                        // Usar Glide para cargar la imagen de forma eficiente
-                        Glide.with(itemView.getContext())
-                                .load(imgFile)
-                                .placeholder(R.drawable.ic_medico_default)
-                                .error(R.drawable.ic_medico_default)
-                                .circleCrop()
-                                .into(fotoDoctor);
-                        Log.d(TAG, "✅ Foto cargada exitosamente: " + fotoPath);
-                    } else {
-                        // Si el archivo no existe, usar placeholder
-                        fotoDoctor.setImageResource(R.drawable.ic_medico_default);
-                        Log.w(TAG, "⚠️ Archivo de foto no existe: " + fotoPath);
-                    }
-                } else {
-                    // Si no hay foto, usar placeholder
+        // ✅ MÉTODO MEJORADO PARA CONFIGURAR FOTO CON GLIDE
+        private void configurarFotoDoctor(DoctorEntity doctor) {
+            if (fotoDoctor != null) {
+                try {
+                    // Limpiar imagen anterior
                     fotoDoctor.setImageResource(R.drawable.ic_medico_default);
-                    Log.d(TAG, "📸 Sin foto, usando placeholder");
+
+                    // Si hay una foto local, cargarla
+                    if (doctor.fotoPath != null && !doctor.fotoPath.isEmpty()) {
+
+                        // Verificar si es un URI de galería o una ruta de archivo
+                        if (doctor.fotoPath.startsWith("content://")) {
+                            // Es un URI de galería
+                            Glide.with(context)
+                                    .load(Uri.parse(doctor.fotoPath))
+                                    .transform(new CircleCrop())
+                                    .placeholder(R.drawable.ic_medico_default)
+                                    .error(R.drawable.ic_medico_default)
+                                    .into(fotoDoctor);
+                        } else {
+                            // Es una ruta de archivo local
+                            File fotoFile = new File(doctor.fotoPath);
+                            if (fotoFile.exists()) {
+                                Glide.with(context)
+                                        .load(fotoFile)
+                                        .transform(new CircleCrop())
+                                        .placeholder(R.drawable.ic_medico_default)
+                                        .error(R.drawable.ic_medico_default)
+                                        .into(fotoDoctor);
+                            } else {
+                                // Si el archivo no existe, usar imagen por defecto
+                                fotoDoctor.setImageResource(R.drawable.ic_medico_default);
+                            }
+                        }
+                    } else {
+                        // No hay foto, usar imagen por defecto
+                        fotoDoctor.setImageResource(R.drawable.ic_medico_default);
+                    }
+                } catch (Exception e) {
+                    android.util.Log.e("DoctoresAdapter", "Error cargando foto: " + e.getMessage());
+                    // En caso de error, usar imagen por defecto
+                    fotoDoctor.setImageResource(R.drawable.ic_medico_default);
                 }
-            } catch (Exception e) {
-                Log.e(TAG, "❌ Error cargando foto del doctor: " + e.getMessage());
-                fotoDoctor.setImageResource(R.drawable.ic_medico_default);
             }
         }
     }

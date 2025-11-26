@@ -1,6 +1,7 @@
 package com.example.medicontrolpro.ui.doctores;
 
 import android.app.Application;
+import android.util.Log;
 import androidx.lifecycle.AndroidViewModel;
 import androidx.lifecycle.LiveData;
 import androidx.lifecycle.MutableLiveData;
@@ -13,52 +14,106 @@ public class DoctoresViewModel extends AndroidViewModel {
     private LiveData<List<DoctorEntity>> allDoctores;
     private MutableLiveData<String> mensajeSincronizacion = new MutableLiveData<>();
 
+    private static final String TAG = "DoctoresViewModel";
+
     public DoctoresViewModel(Application application) {
         super(application);
-        doctorRepository = new DoctorRepository(application);
-        allDoctores = doctorRepository.getAllDoctores();
+        try {
+            doctorRepository = new DoctorRepository(application);
+            allDoctores = doctorRepository.getAllDoctores();
+            Log.d(TAG, "✅ ViewModel inicializado correctamente");
+        } catch (Exception e) {
+            Log.e(TAG, "❌ Error inicializando ViewModel: " + e.getMessage(), e);
+            // Inicializar con valores por defecto para evitar crash
+            allDoctores = new MutableLiveData<List<DoctorEntity>>();
+        }
     }
 
     public LiveData<List<DoctorEntity>> getAllDoctores() {
+        if (allDoctores == null) {
+            Log.w(TAG, "⚠️ allDoctores es NULL, retornando LiveData vacío");
+            return new MutableLiveData<List<DoctorEntity>>();
+        }
         return allDoctores;
     }
 
     public LiveData<DoctorEntity> getDoctorById(int id) {
-        return doctorRepository.getDoctorById(id);
+        try {
+            return doctorRepository.getDoctorById(id);
+        } catch (Exception e) {
+            Log.e(TAG, "❌ Error obteniendo doctor por ID: " + e.getMessage());
+            return new MutableLiveData<DoctorEntity>();
+        }
     }
 
     public LiveData<List<DoctorEntity>> getDoctoresFavoritos() {
-        return doctorRepository.getDoctoresFavoritos();
+        try {
+            return doctorRepository.getDoctoresFavoritos();
+        } catch (Exception e) {
+            Log.e(TAG, "❌ Error obteniendo favoritos: " + e.getMessage());
+            return new MutableLiveData<List<DoctorEntity>>();
+        }
     }
 
     public void insert(DoctorEntity doctor) {
-        doctorRepository.insert(doctor);
+        try {
+            doctorRepository.insert(doctor);
+        } catch (Exception e) {
+            Log.e(TAG, "❌ Error insertando doctor: " + e.getMessage(), e);
+        }
     }
 
     public void update(DoctorEntity doctor) {
-        doctorRepository.update(doctor);
+        try {
+            doctorRepository.update(doctor);
+        } catch (Exception e) {
+            Log.e(TAG, "❌ Error actualizando doctor: " + e.getMessage(), e);
+        }
     }
 
     public void updateFavorito(int id, boolean esFavorito) {
-        doctorRepository.updateFavorito(id, esFavorito);
+        try {
+            doctorRepository.updateFavorito(id, esFavorito);
+        } catch (Exception e) {
+            Log.e(TAG, "❌ Error actualizando favorito: " + e.getMessage(), e);
+        }
     }
 
     public void delete(DoctorEntity doctor) {
-        doctorRepository.delete(doctor);
+        try {
+            doctorRepository.delete(doctor);
+        } catch (Exception e) {
+            Log.e(TAG, "❌ Error eliminando doctor: " + e.getMessage(), e);
+        }
     }
 
     public LiveData<List<DoctorEntity>> searchDoctores(String query) {
-        return doctorRepository.searchDoctores(query);
+        try {
+            return doctorRepository.searchDoctores(query);
+        } catch (Exception e) {
+            Log.e(TAG, "❌ Error buscando doctores: " + e.getMessage());
+            return new MutableLiveData<List<DoctorEntity>>();
+        }
     }
 
     // MISMO PATRÓN QUE PERFIL: Métodos de sincronización
     public void sincronizarPendientes() {
-        doctorRepository.sincronizarPendientes();
-        mensajeSincronizacion.setValue("🔄 Sincronizando doctores pendientes...");
+        try {
+            doctorRepository.sincronizarPendientes();
+            mensajeSincronizacion.setValue("🔄 Sincronizando doctores pendientes...");
+        } catch (Exception e) {
+            Log.e(TAG, "❌ Error sincronizando: " + e.getMessage());
+            mensajeSincronizacion.setValue("❌ Error sincronizando doctores");
+        }
     }
 
     public LiveData<List<DoctorEntity>> getDoctoresPendientesSincronizacion() {
-        return doctorRepository.getDoctoresPendientesSincronizacion();
+        try {
+            return doctorRepository.getDoctoresPendientesSincronizacion();
+        } catch (Exception e) {
+            Log.e(TAG, "❌ Error obteniendo pendientes: " + e.getMessage());
+            return new MutableLiveData<List<DoctorEntity>>();
+        }
     }
 
     public LiveData<String> getMensajeSincronizacion() {

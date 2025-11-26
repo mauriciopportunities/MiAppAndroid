@@ -79,6 +79,7 @@ dependencies {
 
     // ✅ NUEVA DEPENDENCIA: Glide para cargar imágenes
     implementation("com.github.bumptech.glide:glide:4.16.0")
+    annotationProcessor("com.github.bumptech.glide:compiler:4.16.0") // ✅ NUEVO: Procesador de anotaciones para Glide
 
     // ❌ ELIMINA ESTA LÍNEA DUPLICADA:
     // implementation("com.google.android.material:material:1.11.0")

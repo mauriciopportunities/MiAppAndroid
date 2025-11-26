@@ -43,42 +43,48 @@
                 android:layout_weight="1"
                 android:orientation="vertical">
 
-                <!-- Nombre y estado de sincronización -->
+                <!-- ✅ SOLUCIÓN: Nombre en línea completa con espacio para chip -->
                 <LinearLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:orientation="horizontal"
-                    android:gravity="center_vertical">
+                    android:gravity="center_vertical"
+                    android:layout_marginBottom="2dp">
 
                     <TextView
                         android:id="@+id/text_nombre"
                         android:layout_width="0dp"
                         android:layout_height="wrap_content"
                         android:layout_weight="1"
-                        android:text="Dr. Juan Pérez"
+                        android:text="Mauricio Chavarria"
                         android:textAppearance="@style/TextAppearance.MediControlPro.TitleMedium"
                         android:textColor="?attr/colorOnSurface"
-                        android:maxLines="1"
+                        android:maxLines="2"
                         android:ellipsize="end" />
 
+                    <!-- ✅ Chip corregido: altura wrap_content para mejor centrado -->
                     <com.google.android.material.chip.Chip
                         android:id="@+id/chip_sync"
                         android:layout_width="wrap_content"
-                        android:layout_height="@dimen/chip_height"
-                        android:text="@string/sync_success"
+                        android:layout_height="wrap_content"
+                        android:text="Sync"
+                        android:textSize="10sp"
                         app:chipBackgroundColor="@color/sync_success_light"
-                        app:chipCornerRadius="@dimen/corner_radius_extra_small"
+                        app:chipCornerRadius="12dp"
                         app:chipIcon="@drawable/ic_check"
+                        app:chipIconSize="14dp"
                         app:chipIconTint="?attr/colorOnSurface"
+                        android:layout_marginStart="4dp"
                         android:visibility="gone" />
 
                 </LinearLayout>
 
+                <!-- ✅ Especialidad en línea completa -->
                 <TextView
                     android:id="@+id/text_especialidad"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:text="Cardiología"
+                    android:text="Psicoanalista"
                     android:textAppearance="@style/TextAppearance.MediControlPro.BodySmall"
                     android:textColor="?attr/colorOnSurfaceVariant"
                     android:maxLines="1"
@@ -94,7 +100,8 @@
                 android:src="@drawable/ic_favorite_border"
                 android:background="?attr/selectableItemBackgroundBorderless"
                 android:contentDescription="@string/favorite_item"
-                android:tint="?attr/colorOnSurfaceVariant" />
+                android:tint="?attr/colorOnSurfaceVariant"
+                android:layout_marginStart="8dp" />
 
         </LinearLayout>
 

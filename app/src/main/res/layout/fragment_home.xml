@@ -4,7 +4,7 @@
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="?android:attr/colorBackground"
+    android:background="?attr/colorSurface"
     android:fillViewport="true"
     tools:context=".ui.home.HomeFragment">
 
@@ -12,165 +12,101 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:orientation="vertical"
-        android:padding="@dimen/spacing_medium">
+        android:padding="@dimen/spacing_large">
 
-        <!-- Header con bienvenida -->
+        <!-- Header Personalizado -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:gravity="center"
+            android:paddingTop="40dp"
+            android:paddingBottom="30dp">
+
+            <ImageView
+                android:layout_width="80dp"
+                android:layout_height="80dp"
+                android:src="@drawable/logo_medicontrol_tech"
+                android:tint="?attr/colorPrimary"
+                android:contentDescription="@string/app_name" />
+
+            <!-- MANTENER ESTE ID ORIGINAL PARA EL JAVA -->
+            <TextView
+                android:id="@+id/text_home"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="¡Bienvenido!"
+                android:textAppearance="@style/TextAppearance.MediControlPro.HeadlineLarge"
+                android:textColor="?attr/colorOnSurface"
+                android:gravity="center"
+                android:layout_marginTop="16dp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Tu salud en tus manos"
+                android:textAppearance="@style/TextAppearance.MediControlPro.TitleLarge"
+                android:textColor="?attr/colorOnSurfaceVariant"
+                android:gravity="center"
+                android:layout_marginTop="4dp" />
+        </LinearLayout>
+
+        <!-- Mensaje personal central -->
         <com.google.android.material.card.MaterialCardView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginBottom="@dimen/spacing_large"
+            android:layout_marginBottom="24dp"
             app:cardCornerRadius="@dimen/corner_radius_large"
-            app:cardElevation="@dimen/elevation_small"
-            app:cardBackgroundColor="?attr/colorPrimary">
+            app:cardElevation="@dimen/elevation_medium"
+            app:cardBackgroundColor="?attr/colorPrimaryContainer">
 
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:orientation="horizontal"
+                android:orientation="vertical"
                 android:padding="@dimen/padding_large"
-                android:gravity="center_vertical">
+                android:gravity="center">
 
-                <ImageView
-                    android:layout_width="@dimen/icon_size_large"
-                    android:layout_height="@dimen/icon_size_large"
-                    android:src="@drawable/logo_medicontrol_tech"
-                    android:tint="?attr/colorOnPrimary"
-                    android:contentDescription="@string/app_name" />
-
-                <LinearLayout
-                    android:layout_width="0dp"
+                <TextView
+                    android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:layout_weight="1"
-                    android:layout_marginStart="@dimen/spacing_medium"
-                    android:orientation="vertical">
+                    android:text="Controla tu salud de forma integral"
+                    android:textAppearance="@style/TextAppearance.MediControlPro.TitleMedium"
+                    android:textColor="?attr/colorOnPrimaryContainer"
+                    android:gravity="center"
+                    android:textStyle="bold" />
 
-                    <TextView
-                        android:id="@+id/text_home"
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:text="@string/titulo_bienvenida"
-                        android:textAppearance="@style/TextAppearance.MediControlPro.Headline"
-                        android:textColor="?attr/colorOnPrimary" />
-
-                    <TextView
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:text="@string/welcome_subtitle"
-                        android:textAppearance="@style/TextAppearance.MediControlPro.BodyMedium"
-                        android:textColor="?attr/colorOnPrimary"
-                        android:alpha="0.8" />
-                </LinearLayout>
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="Gestiona tus citas, historial médico y profesionales de salud en un solo lugar"
+                    android:textAppearance="@style/TextAppearance.MediControlPro.BodyMedium"
+                    android:textColor="?attr/colorOnPrimaryContainer"
+                    android:gravity="center"
+                    android:layout_marginTop="8dp"
+                    android:alpha="0.9" />
             </LinearLayout>
         </com.google.android.material.card.MaterialCardView>
 
-        <!-- Estadísticas rápidas -->
+        <!-- Sección: ¿Qué puedes gestionar? -->
         <TextView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:text="Resumen del Día"
+            android:text="Tus herramientas de salud"
             android:textAppearance="@style/TextAppearance.MediControlPro.TitleLarge"
             android:textColor="?attr/colorOnSurface"
-            android:layout_marginBottom="@dimen/spacing_medium" />
+            android:gravity="center"
+            android:layout_marginBottom="16dp" />
 
-        <LinearLayout
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:orientation="horizontal"
-            android:layout_marginBottom="@dimen/spacing_large">
-
-            <!-- Citas del día -->
-            <com.google.android.material.card.MaterialCardView
-                android:layout_width="0dp"
-                android:layout_height="wrap_content"
-                android:layout_weight="1"
-                android:layout_marginEnd="@dimen/spacing_small"
-                app:cardCornerRadius="@dimen/corner_radius_medium"
-                app:cardElevation="@dimen/elevation_xsmall"
-                app:cardBackgroundColor="?attr/colorSurface">
-
-                <LinearLayout
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:orientation="vertical"
-                    android:padding="@dimen/padding_medium"
-                    android:gravity="center">
-
-                    <TextView
-                        android:id="@+id/text_citas_hoy"
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:text="0"
-                        android:textAppearance="@style/TextAppearance.MediControlPro.Headline"
-                        android:textColor="?attr/colorPrimary"
-                        android:gravity="center" />
-
-                    <TextView
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:text="Citas Hoy"
-                        android:textAppearance="@style/TextAppearance.MediControlPro.BodySmall"
-                        android:textColor="?attr/colorOnSurfaceVariant"
-                        android:gravity="center" />
-                </LinearLayout>
-            </com.google.android.material.card.MaterialCardView>
-
-            <!-- Doctores -->
-            <com.google.android.material.card.MaterialCardView
-                android:layout_width="0dp"
-                android:layout_height="wrap_content"
-                android:layout_weight="1"
-                android:layout_marginStart="@dimen/spacing_small"
-                app:cardCornerRadius="@dimen/corner_radius_medium"
-                app:cardElevation="@dimen/elevation_xsmall"
-                app:cardBackgroundColor="?attr/colorSurface">
-
-                <LinearLayout
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:orientation="vertical"
-                    android:padding="@dimen/padding_medium"
-                    android:gravity="center">
-
-                    <TextView
-                        android:id="@+id/text_doctores_count"
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:text="0"
-                        android:textAppearance="@style/TextAppearance.MediControlPro.Headline"
-                        android:textColor="?attr/colorSecondary"
-                        android:gravity="center" />
-
-                    <TextView
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:text="Doctores"
-                        android:textAppearance="@style/TextAppearance.MediControlPro.BodySmall"
-                        android:textColor="?attr/colorOnSurfaceVariant"
-                        android:gravity="center" />
-                </LinearLayout>
-            </com.google.android.material.card.MaterialCardView>
-        </LinearLayout>
-
-        <!-- Accesos rápidos -->
-        <TextView
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:text="Accesos Rápidos"
-            android:textAppearance="@style/TextAppearance.MediControlPro.TitleLarge"
-            android:textColor="?attr/colorOnSurface"
-            android:layout_marginBottom="@dimen/spacing_medium" />
-
-        <!-- Tarjeta Citas Médicas -->
+        <!-- Mis Citas -->
         <com.google.android.material.card.MaterialCardView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginBottom="@dimen/spacing_medium"
+            android:layout_marginBottom="16dp"
             app:cardCornerRadius="@dimen/corner_radius_medium"
             app:cardElevation="@dimen/elevation_small"
-            app:cardBackgroundColor="?attr/colorSurface"
-            android:clickable="true"
-            android:focusable="true"
-            android:foreground="?attr/selectableItemBackground">
+            app:cardBackgroundColor="?attr/colorSurface">
 
             <LinearLayout
                 android:layout_width="match_parent"
@@ -180,8 +116,8 @@
                 android:gravity="center_vertical">
 
                 <ImageView
-                    android:layout_width="@dimen/icon_size_medium"
-                    android:layout_height="@dimen/icon_size_medium"
+                    android:layout_width="@dimen/icon_size_large"
+                    android:layout_height="@dimen/icon_size_large"
                     android:src="@drawable/ic_calendar"
                     android:tint="?attr/colorPrimary"
                     android:layout_marginEnd="@dimen/spacing_medium"
@@ -196,39 +132,30 @@
                     <TextView
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:text="@string/feature_appointments_title"
+                        android:text="Mis Citas Médicas"
                         android:textAppearance="@style/TextAppearance.MediControlPro.TitleMedium"
-                        android:textColor="?attr/colorOnSurface" />
+                        android:textColor="?attr/colorOnSurface"
+                        android:textStyle="bold" />
 
                     <TextView
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:text="@string/feature_appointments_desc"
+                        android:text="Agenda y lleva el control de todas tus citas médicas"
                         android:textAppearance="@style/TextAppearance.MediControlPro.BodySmall"
                         android:textColor="?attr/colorOnSurfaceVariant"
                         android:layout_marginTop="4dp" />
                 </LinearLayout>
-
-                <ImageView
-                    android:layout_width="@dimen/icon_size_small"
-                    android:layout_height="@dimen/icon_size_small"
-                    android:src="@drawable/ic_arrow_forward"
-                    android:tint="?attr/colorOnSurfaceVariant"
-                    android:contentDescription="@string/arrow_forward" />
             </LinearLayout>
         </com.google.android.material.card.MaterialCardView>
 
-        <!-- Tarjeta Expediente Médico -->
+        <!-- Mi Expediente -->
         <com.google.android.material.card.MaterialCardView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginBottom="@dimen/spacing_medium"
+            android:layout_marginBottom="16dp"
             app:cardCornerRadius="@dimen/corner_radius_medium"
             app:cardElevation="@dimen/elevation_small"
-            app:cardBackgroundColor="?attr/colorSurface"
-            android:clickable="true"
-            android:focusable="true"
-            android:foreground="?attr/selectableItemBackground">
+            app:cardBackgroundColor="?attr/colorSurface">
 
             <LinearLayout
                 android:layout_width="match_parent"
@@ -238,8 +165,8 @@
                 android:gravity="center_vertical">
 
                 <ImageView
-                    android:layout_width="@dimen/icon_size_medium"
-                    android:layout_height="@dimen/icon_size_medium"
+                    android:layout_width="@dimen/icon_size_large"
+                    android:layout_height="@dimen/icon_size_large"
                     android:src="@drawable/ic_medical_file"
                     android:tint="?attr/colorPrimary"
                     android:layout_marginEnd="@dimen/spacing_medium"
@@ -254,39 +181,30 @@
                     <TextView
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:text="@string/feature_records_title"
+                        android:text="Mi Expediente Médico"
                         android:textAppearance="@style/TextAppearance.MediControlPro.TitleMedium"
-                        android:textColor="?attr/colorOnSurface" />
+                        android:textColor="?attr/colorOnSurface"
+                        android:textStyle="bold" />
 
                     <TextView
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:text="@string/feature_records_desc"
+                        android:text="Tu historial médico personal con cada doctor que te atiende"
                         android:textAppearance="@style/TextAppearance.MediControlPro.BodySmall"
                         android:textColor="?attr/colorOnSurfaceVariant"
                         android:layout_marginTop="4dp" />
                 </LinearLayout>
-
-                <ImageView
-                    android:layout_width="@dimen/icon_size_small"
-                    android:layout_height="@dimen/icon_size_small"
-                    android:src="@drawable/ic_arrow_forward"
-                    android:tint="?attr/colorOnSurfaceVariant"
-                    android:contentDescription="@string/arrow_forward" />
             </LinearLayout>
         </com.google.android.material.card.MaterialCardView>
 
-        <!-- Tarjeta Doctores -->
+        <!-- Mis Doctores -->
         <com.google.android.material.card.MaterialCardView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginBottom="@dimen/spacing_large"
+            android:layout_marginBottom="16dp"
             app:cardCornerRadius="@dimen/corner_radius_medium"
             app:cardElevation="@dimen/elevation_small"
-            app:cardBackgroundColor="?attr/colorSurface"
-            android:clickable="true"
-            android:focusable="true"
-            android:foreground="?attr/selectableItemBackground">
+            app:cardBackgroundColor="?attr/colorSurface">
 
             <LinearLayout
                 android:layout_width="match_parent"
@@ -296,8 +214,8 @@
                 android:gravity="center_vertical">
 
                 <ImageView
-                    android:layout_width="@dimen/icon_size_medium"
-                    android:layout_height="@dimen/icon_size_medium"
+                    android:layout_width="@dimen/icon_size_large"
+                    android:layout_height="@dimen/icon_size_large"
                     android:src="@drawable/ic_doctors"
                     android:tint="?attr/colorPrimary"
                     android:layout_marginEnd="@dimen/spacing_medium"
@@ -312,38 +230,80 @@
                     <TextView
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:text="@string/feature_doctors_title"
+                        android:text="Mis Doctores"
                         android:textAppearance="@style/TextAppearance.MediControlPro.TitleMedium"
-                        android:textColor="?attr/colorOnSurface" />
+                        android:textColor="?attr/colorOnSurface"
+                        android:textStyle="bold" />
 
                     <TextView
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:text="@string/feature_doctors_desc"
+                        android:text="Agrega y gestiona todos los doctores que te atienden"
                         android:textAppearance="@style/TextAppearance.MediControlPro.BodySmall"
                         android:textColor="?attr/colorOnSurfaceVariant"
                         android:layout_marginTop="4dp" />
                 </LinearLayout>
-
-                <ImageView
-                    android:layout_width="@dimen/icon_size_small"
-                    android:layout_height="@dimen/icon_size_small"
-                    android:src="@drawable/ic_arrow_forward"
-                    android:tint="?attr/colorOnSurfaceVariant"
-                    android:contentDescription="@string/arrow_forward" />
             </LinearLayout>
         </com.google.android.material.card.MaterialCardView>
 
-        <!-- Mensaje informativo -->
+        <!-- Mi Perfil -->
+        <com.google.android.material.card.MaterialCardView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="24dp"
+            app:cardCornerRadius="@dimen/corner_radius_medium"
+            app:cardElevation="@dimen/elevation_small"
+            app:cardBackgroundColor="?attr/colorSurface">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:padding="@dimen/padding_medium"
+                android:gravity="center_vertical">
+
+                <ImageView
+                    android:layout_width="@dimen/icon_size_large"
+                    android:layout_height="@dimen/icon_size_large"
+                    android:src="@drawable/ic_profile"
+                    android:tint="?attr/colorPrimary"
+                    android:layout_marginEnd="@dimen/spacing_medium"
+                    android:contentDescription="@string/app_name" />
+
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:orientation="vertical">
+
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="Mi Perfil"
+                        android:textAppearance="@style/TextAppearance.MediControlPro.TitleMedium"
+                        android:textColor="?attr/colorOnSurface"
+                        android:textStyle="bold" />
+
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="Tus datos personales e información de usuario"
+                        android:textAppearance="@style/TextAppearance.MediControlPro.BodySmall"
+                        android:textColor="?attr/colorOnSurfaceVariant"
+                        android:layout_marginTop="4dp" />
+                </LinearLayout>
+            </LinearLayout>
+        </com.google.android.material.card.MaterialCardView>
+
+        <!-- Instrucción de navegación -->
         <TextView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:text="@string/menu_hint"
-            android:textAppearance="@style/TextAppearance.MediControlPro.BodySmall"
+            android:text="Usa el menú de navegación ☰ para acceder a todas las funciones"
+            android:textAppearance="@style/TextAppearance.MediControlPro.BodyMedium"
             android:textColor="?attr/colorOnSurfaceVariant"
             android:gravity="center"
-            android:layout_marginTop="@dimen/spacing_medium"
-            android:layout_marginBottom="@dimen/spacing_large" />
+            android:padding="@dimen/padding_medium" />
 
     </LinearLayout>
 </ScrollView>

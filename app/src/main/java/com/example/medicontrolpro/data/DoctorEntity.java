@@ -20,22 +20,22 @@ public class DoctorEntity {
     public String direccion = "";
     public String horarios = "";
     public String fotoPath = "";
+    public String notas = ""; // ✅ CAMBIADO: De notasPaciente a notas
 
     public boolean esFavorito = false;
     public float calificacion = 0f;
-    public String notasPaciente = "";
 
     public long fechaCreacion;
 
-    // ✅ CAMBIADO: Campos de sincronización usando Long en lugar de Date
+    // Campos de sincronización
     public boolean sincronizado = false;
-    public Long ultimaActualizacion; // ✅ CAMBIADO: Date → Long
+    public Long ultimaActualizacion;
     public boolean pendienteSincronizar = true;
 
     // Constructor por defecto (IMPORTANTE para Room)
     public DoctorEntity() {
         this.fechaCreacion = System.currentTimeMillis();
-        this.ultimaActualizacion = System.currentTimeMillis(); // ✅ CAMBIADO
+        this.ultimaActualizacion = System.currentTimeMillis();
     }
 
     // Getters y Setters
@@ -65,14 +65,14 @@ public class DoctorEntity {
     public String getFotoPath() { return fotoPath; }
     public void setFotoPath(String fotoPath) { this.fotoPath = fotoPath; }
 
+    public String getNotas() { return notas; } // ✅ CAMBIADO
+    public void setNotas(String notas) { this.notas = notas; } // ✅ CAMBIADO
+
     public boolean isEsFavorito() { return esFavorito; }
     public void setEsFavorito(boolean esFavorito) { this.esFavorito = esFavorito; }
 
     public float getCalificacion() { return calificacion; }
     public void setCalificacion(float calificacion) { this.calificacion = calificacion; }
-
-    public String getNotasPaciente() { return notasPaciente; }
-    public void setNotasPaciente(String notasPaciente) { this.notasPaciente = notasPaciente; }
 
     public long getFechaCreacion() { return fechaCreacion; }
     public void setFechaCreacion(long fechaCreacion) { this.fechaCreacion = fechaCreacion; }
@@ -80,7 +80,6 @@ public class DoctorEntity {
     public boolean isSincronizado() { return sincronizado; }
     public void setSincronizado(boolean sincronizado) { this.sincronizado = sincronizado; }
 
-    // ✅ CAMBIADO: Getters y Setters para Long
     public Long getUltimaActualizacion() { return ultimaActualizacion; }
     public void setUltimaActualizacion(Long ultimaActualizacion) { this.ultimaActualizacion = ultimaActualizacion; }
 

@@ -60,7 +60,7 @@ public class DoctorDialogFragment extends DialogFragment {
             args.putString("email", doctor.email);
             args.putString("direccion", doctor.direccion);
             args.putString("horarios", doctor.horarios);
-            args.putString("notas", doctor.notasPaciente);
+            args.putString("notas", doctor.notas); // ✅ CORREGIDO: notasPaciente → notas
             args.putString("fotoPath", doctor.fotoPath); // ✅ GUARDAR FOTO PATH CORRECTAMENTE
             args.putInt("id", doctor.id);
         }
@@ -308,7 +308,7 @@ public class DoctorDialogFragment extends DialogFragment {
         nuevoDoctor.email = email;
         nuevoDoctor.direccion = direccion;
         nuevoDoctor.horarios = horarios;
-        nuevoDoctor.notasPaciente = notas;
+        nuevoDoctor.notas = notas; // ✅ CORREGIDO: notasPaciente → notas
         nuevoDoctor.fotoPath = fotoPathSeleccionada; // ✅ ASIGNAR FOTO PATH DIRECTAMENTE
 
         Log.d(TAG, "✅✅✅ DOCTOR GUARDADO CORRECTAMENTE:");
